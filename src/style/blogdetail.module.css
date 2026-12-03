@@ -148,6 +148,240 @@
   margin-bottom: 16px;
 }
 
+/* CKEditor / HTML body content */
+.blogHtmlContent {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.blogHtmlContent :where(h1, h2, h3, h4, h5, h6, p, li, span, strong, em, a) {
+  color: inherit !important;
+  background: transparent !important;
+  font-family: inherit !important;
+}
+
+.blogHtmlContent h1 {
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 28px 0 16px;
+}
+
+.blogHtmlContent h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 36px 0 16px;
+}
+
+.blogHtmlContent h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 28px 0 12px;
+}
+
+.blogHtmlContent h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+
+.blogHtmlContent p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 0 0 16px;
+}
+
+.blogHtmlContent a {
+  color: #ff5a2e !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blogHtmlContent a:hover {
+  color: #ff7a55 !important;
+}
+
+.blogHtmlContent ul,
+.blogHtmlContent ol {
+  margin: 16px 0 24px;
+  padding-left: 0;
+}
+
+.blogHtmlContent ul,
+.blogHtmlContent ul li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.blogHtmlContent ul > li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.blogHtmlContent ul > li::marker {
+  content: none;
+  display: none;
+}
+
+.blogHtmlContent ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: #ff5a2e;
+  border-radius: 50%;
+}
+
+.blogHtmlContent ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.blogHtmlContent ol > li {
+  margin-bottom: 12px;
+  padding-left: 0.25rem;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.blogHtmlContent ol > li::before {
+  content: none;
+}
+
+.blogHtmlContent blockquote {
+  margin: 40px 0;
+  padding: 32px;
+  background: url("/images/Blog/gradient-2.jpg");
+  background-size: 100% 100%;
+  border-left: 4px solid #ffffff;
+  border-radius: 16px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.blogHtmlContent img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin: 32px 0;
+}
+
+.blogHtmlContent figure {
+  margin: 32px 0;
+}
+
+.blogHtmlContent figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.blogHtmlContent :global(.blog-html-table),
+.blogHtmlContent figure:global(.table) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  margin: 32px 0 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.blogHtmlContent table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  margin: 0;
+  background: transparent;
+}
+
+.blogHtmlContent th,
+.blogHtmlContent td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.blogHtmlContent th {
+  background: rgba(241, 93, 34, 0.18) !important;
+  color: #fff !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.blogHtmlContent td p,
+.blogHtmlContent th p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit !important;
+}
+
+.blogHtmlContent tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.blogHtmlContent tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .blogHtmlContent table {
+    min-width: 420px;
+  }
+
+  .blogHtmlContent th,
+  .blogHtmlContent td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .blogHtmlContent th {
+    white-space: normal;
+  }
+
+  .blogHtmlContent ul > li,
+  .blogHtmlContent ol > li {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blogHtmlContent table {
+    min-width: 360px;
+  }
+
+  .blogHtmlContent th,
+  .blogHtmlContent td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+.blogHtmlContent hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 32px 0;
+}
+
 /* =========================
    🔴 BULLET
 ========================= */
