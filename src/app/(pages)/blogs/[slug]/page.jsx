@@ -4,6 +4,7 @@ import { getBlogBySlug } from '@/lib/services/api';
 import TableOfContents from '@/component/pages/Blogs/blogTableOfContent';
 import BlogContentRenderer from '@/component/pages/Blogs/BlogContentRenderer';
 import BlogTable from '@/component/pages/Blogs/BlogTable';
+import { normalizeBlogHtml } from '@/lib/blogHtml';
 import { notFound } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
@@ -52,17 +53,28 @@ export default async function Page({ params }) {
     const { blogTitle, blogDate, blogImage, contentSection, blogQuote } = blog;
 
     // Extract headings for Table of Content from Dynamic Zone
-    const dynamicHeadings = contentSection
-        ?.filter(section => section.__component === 'element.blog-content')
-        ?.flatMap(section =>
-            section.blogContent
+    const dynamicHeadings = contentSection?.flatMap((section, sectionIndex) => {
+        if (section.__component === 'element.blog-content') {
+            return section.blogContent
                 ?.filter(block => block.type === 'heading' && block.level === 2)
                 ?.map((block, index) => {
                     const text = block.children?.map(child => child.text).join('') || '';
                     const id = text.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-                    return { id: id || `heading-${index}`, text };
-                })
-        ) || [];
+                    return { id: id || `heading-${sectionIndex}-${index}`, text };
+                }) || [];
+        }
+
+        if (section.__component === 'section.blog-better-block' && section.content) {
+            const matches = [...String(section.content).matchAll(/<h2[^>]*>(.*?)<\/h2>/gi)];
+            return matches.map((match, index) => {
+                const text = match[1].replace(/<[^>]+>/g, '').trim();
+                const id = text.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+                return { id: id || `heading-${sectionIndex}-${index}`, text };
+            });
+        }
+
+        return [];
+    }) || [];
 
     const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://127.0.0.1:1337';
     const STRAPI_IMG_URL = process.env.NEXT_PUBLIC_STRAPI_URL_IMAGE;
@@ -104,6 +116,18 @@ export default async function Page({ params }) {
                                         key={index}
                                         content={section.blogContent}
                                         strapiUrl={STRAPI_URL}
+                                    />
+                                );
+                            }
+                            if (section.__component === 'section.blog-better-block') {
+                                if (!section.content) return null;
+                                return (
+                                    <div
+                                        key={index}
+                                        className={styles.blogHtmlContent}
+                                        dangerouslySetInnerHTML={{
+                                            __html: normalizeBlogHtml(section.content),
+                                        }}
                                     />
                                 );
                             }

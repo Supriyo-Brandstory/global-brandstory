@@ -272,6 +272,7 @@ export async function getBlogBySlug(slug) {
         contentSection: {
           on: {
             "element.blog-content": { populate: "*" },
+            "section.blog-better-block": { populate: "*" },
             "element.blog-image": {
               populate: {
                 blogImage: { populate: "*" }
