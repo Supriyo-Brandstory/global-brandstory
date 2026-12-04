@@ -68,64 +68,85 @@ body {
 /* ===========
    Header
    =========== */
+/* Header — exact match to brandstory-new-york.html .site-header
+   DevTools: nav ~951×107, margin auto, padding 18px 20px 12px
+   .header-menu ~592×77, bg #202020, padding 0 10px */
 .header {
-  /* background-color: var(--color-header); */
   width: 100%;
-  padding: 1.5rem 2rem;
   position: absolute;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
+  background: transparent;
 }
 
-.headerContainer {
-  max-width: var(--max-width);
-  width: 100%;
+body:has([data-template="location"][data-hash="true"]) {
+  scroll-padding-top: 85px;
+}
+
+.headerNav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: calc(100% - 40px);
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 18px 20px 12px;
+  gap: 15px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  font-size: 16px;
 }
 
-.logo {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-foreground);
+.brand {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
+  margin-right: 22px;
+  text-decoration: none;
 }
 
 .headerLogo {
-  width: 80%;
+  display: block;
+  width: 132px;
+  height: auto;
 }
 
-.logo span {
-  font-size: 1rem;
-  position: relative;
-  top: -8px;
-  right: -1px;
+.logo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-right: 22px;
 }
 
-
-
-/* ===========
-   Contact Button
-   =========== */
+/* .navcontact.btn */
 .contactButton {
-  min-width: 180px;
-  background: #E75921;
-  color: var(--color-foreground);
-  font-family: var(--font-family-regular);
-  font-size: var(--font-size-base);
-  margin-left: 20px;
-  padding: 8px 30px;
-  border: none;
-  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 135px;
+  background: #e75921;
+  color: #fff !important;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  margin: 0;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.25s;
 }
 
 .contactButton:hover {
-  background-color: var(--color-button-hover);
+  background-color: var(--color-button-hover, #d14e1a);
 }
 
 /* ===========
@@ -457,29 +478,49 @@ body {
   }
 
   .header {
-    padding: 1.5rem 1rem;
-    position: block !important;
+    position: relative !important;
+  }
+
+  .headerNav {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 18px 16px 12px;
+  }
+
+  .brand,
+  .logo {
+    margin-right: 0;
   }
 
   .headerLogo {
-    width: 50%;
-}
+    width: 110px;
+  }
 }
 
-/* new menu */
+/* .header-menu wrap */
+.headerMenuWrap {
+  position: relative;
+  z-index: 3000;
+  flex: 0 0 auto;
+}
+
+/* .header-menu — DevTools: bg #202020, padding 0 10px */
 .topMenu {
-  background: #1f1f1f;
-  border-radius: 14px;
-  padding: 15px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  background: #202020;
+  border-radius: 12px;
   position: relative;
   z-index: 3000;
 }
 
 .menuList {
   display: flex;
-  gap: 14px;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -488,48 +529,82 @@ body {
 }
 
 .menuItem {
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 500;
+  color: #fff;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
+  gap: 7px;
+  padding: 11px 5px;
   white-space: nowrap;
   margin: 0;
 }
 
-.menuItem:hover,
-.menuItem.active {
-  color: #ff5a2c;
+.menuItem a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* arrow */
+.menuItem:hover,
+.menuItem.active {
+  color: #ffab85;
+}
+
+/* arrow — reference summary::after */
 .arrow {
-  height: 8px;
-  width: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  margin-left: 10px;
+  height: 5px;
+  width: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  margin-left: 0;
   transition: transform 0.25s ease;
+  flex: 0 0 auto;
 }
 
 .menuItem:hover .arrow,
 .menuItem.active .arrow {
-  transform: rotate(-135deg);
+  transform: translateY(1px) rotate(225deg);
 }
 
-/* Hover buffer zone to prevent flicker */
+@media (max-width: 900px) {
+  .headerNav {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .brand {
+    margin-right: 0;
+  }
+
+  .headerMenuWrap {
+    order: 3;
+    width: 100%;
+  }
+
+  .topMenu {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 6px;
+  }
+}
+
+/* Mega menu under centered pill */
 .megaMenuHoverZone {
   position: absolute;
   top: 100%;
-  left: 0;
-  width: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100vw - 40px));
   max-width: 1200px;
   padding-top: 10px;
   z-index: 2000;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 /* Actual mega menu box */

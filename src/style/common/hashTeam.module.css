@@ -1,0 +1,334 @@
+/* #team — exact computed cascade from public/brandstory-new-york.html */
+
+.section {
+  --brand-orange: #f15d22;
+  --accent: #ff5c39;
+  --muted: #ccc;
+
+  background: #111;
+  color: #fff;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.wrap {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 26px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* h2: margin 10px 0 26px; size clamp(28px, 4vw, 50px); weight 700 */
+.title {
+  margin: 10px 0 26px;
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+  color: #fff;
+}
+
+/* p + #team p → color #ccc, margin 0 0 20px */
+.intro {
+  margin: 0 0 20px;
+  max-width: 760px;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.relayIntro {
+  margin: 0 0 20px;
+  max-width: none;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.intro p,
+.relayIntro p,
+.stepDesc p,
+.outcomeText p,
+.promiseDesc p {
+  margin: 0 0 0.75em;
+}
+
+.intro p:last-child,
+.relayIntro p:last-child,
+.stepDesc p:last-child,
+.outcomeText p:last-child,
+.promiseDesc p:last-child {
+  margin-bottom: 0;
+}
+
+.richLink {
+  color: #ffa07e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.richLink:hover,
+.richLink:focus-visible {
+  color: #ffc2a8;
+  outline: none;
+}
+
+/* .pills { display:flex; gap:12px; margin:20px 0 } */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* #team .pill */
+.pill {
+  box-sizing: border-box;
+  padding: 9px 15px;
+  border: 1px solid #484848;
+  border-radius: 28px;
+  background: #1c1c1c;
+  color: #eee;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+/* #team .pill.active */
+.pillActive {
+  background: #a93413;
+  border-color: #a93413;
+  color: #fff;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* .relay-workflow */
+.workflow {
+  margin-top: 20px;
+  padding: clamp(14px, 2.4vw, 26px);
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+  background: #181615;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.trackAnimating {
+  animation: relayIn 240ms ease-out;
+}
+
+@keyframes relayIn {
+  from {
+    opacity: 0.65;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackAnimating {
+    animation: none;
+  }
+}
+
+.step {
+  min-width: 0;
+  padding: 12px;
+  border-top: 2px solid #f15d2280;
+  background: #ffffff06;
+}
+
+/* #team .relay-step .num */
+.num {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* .relay-step h3 */
+.stepTitle {
+  margin: 8px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+}
+
+/* .relay-step p */
+.stepDesc {
+  margin: 0;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* #team .relay-outcome */
+.outcome {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 16px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #f15d2247;
+  border-left: 3px solid var(--brand-orange);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(100deg, #2c1b14, #191615);
+}
+
+/* .relay-outcome strong — inherits 16px */
+.outcomeTitle {
+  color: #ffc5a9;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* #team .relay-outcome p — 16px white */
+.outcomeText {
+  margin: 0;
+  color: #fff;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.outcomeEmpty {
+  display: none;
+}
+
+/* .team-promises-heading */
+.promisesHeading {
+  margin: 24px 0 0;
+  font-size: clamp(19px, 2.3vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+}
+
+/* .team-promises */
+.promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.promise {
+  border-left: 2px solid #ff5c3980;
+  padding: 2px 0 2px 14px;
+}
+
+/* h3 19px / .team-promises h3 margin 0 0 5px */
+.promiseTitle {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+}
+
+.orange {
+  color: #ff5c39;
+}
+
+/* team-promises p inherits 16px muted */
+.promiseDesc {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+
+@media (max-width: 850px) {
+  .track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    padding: 55px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .outcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .promises {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
-import React, { useState } from 'react';
-import { ChevronDown, Menu } from 'lucide-react';
-import HeaderMenu from './HeaderMenu';
-import Link from 'next/link';
+import React, { useState } from "react";
+import { Menu } from "lucide-react";
+import HeaderMenu from "./HeaderMenu";
+import Link from "next/link";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,14 +12,17 @@ const Header = () => {
   };
 
   return (
-  
     <header className="header">
-      <div className="headerContainer">
-        <div className="logo">
-          <Link href="/">
-          <img src='/images/logo.png' alt="logo" className='headerLogo' />
-          </Link>
-        </div>
+      <nav className="headerNav" aria-label="Main navigation">
+        <Link href="/" className="brand">
+          <img
+            src="/images/logo.png"
+            alt="BrandStory Global"
+            width={132}
+            height={34}
+            className="headerLogo"
+          />
+        </Link>
 
         <button
           className="mobileMenuButton"
@@ -29,19 +32,28 @@ const Header = () => {
         >
           {mobileMenuOpen ? (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
             </svg>
           ) : (
             <Menu />
           )}
         </button>
 
-       <HeaderMenu mobileMenuOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-        <button className="contactButton mobile-hidden" onClick={() => window.location.href = '/contact-us'}>Contact Us</button>
+        <HeaderMenu
+          mobileMenuOpen={mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+        />
 
-      </div>
+        <Link href="/contact-us" className="contactButton mobile-hidden">
+          Contact Us
+        </Link>
+      </nav>
     </header>
-
   );
 };
 

@@ -128,9 +128,9 @@ const HeaderMenu = ({ mobileMenuOpen, onClose }) => {
 
   //  =============================== DESKTOP =============================== 
   return (
-    <>
-      {/* ================= TOP NAV ================= */}
-      <nav className="topMenu">
+    <div className="headerMenuWrap">
+      {/* ================= TOP NAV PILL — .header-menu from reference ================= */}
+      <div className="topMenu">
         <ul className="menuList">
           {menuData.map((item, index) => (
             <li
@@ -150,7 +150,7 @@ const HeaderMenu = ({ mobileMenuOpen, onClose }) => {
             </li>
           ))}
         </ul>
-      </nav>
+      </div>
 
       {/* ================= MEGA MENU ================= */}
       {isMenuOpen && activeTopMenu && (
@@ -300,7 +300,7 @@ const HeaderMenu = ({ mobileMenuOpen, onClose }) => {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
 
@@ -311,13 +311,16 @@ const FeaturedCaseStudies = ({ caseStudies }) => {
     <div className="companyFeatured">
       <h4>Featured Case Studies</h4>
 
-      {caseStudies.map((caseStudy) => (
-        <div className="featuredCard" key={caseStudy.id}>
+      {caseStudies.map((caseStudy, index) => (
+        <div
+          className="featuredCard"
+          key={caseStudy.id ?? caseStudy.link ?? caseStudy.title ?? index}
+        >
           <span>Case Study</span>
           <p>{caseStudy.title}</p>
           <span><a href={caseStudy.link} className="hover:underline">Read More</a></span>
-        </div>))
-      }
+        </div>
+      ))}
 
       <div className="ctaRow">
         <span><b>Ready to Grow?</b></span>

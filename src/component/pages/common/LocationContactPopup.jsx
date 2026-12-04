@@ -1,38 +1,35 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
 import styles from "@/style/common/locationContactPopup.module.css";
-import { LEGAL_CONFIG } from "@/config/legal";
-import { buildLeadAnalyticsEvent } from "@/lib/consent/gcm";
-import {
-  createSubmissionId,
-  readUtmParams,
-  stripSensitiveQuery,
-} from "@/lib/forms/enquiryMeta";
 
 const SESSION_KEY = "bsg_location_contact_popup_seen";
-const OPEN_DELAY_MS = 4000;
-/** Monday board requires a budget label — popup UI omits budget; send safe default. */
-const DEFAULT_BUDGET = "USD 1000 - 2500";
+const OPEN_DELAY_MS = 12000;
+const CONTACT_EMAIL = "contact@brandstoryglobal.com";
+const CONTACT_PHONE = "+1 714 599 0207";
+const CONTACT_TEL = "+17145990207";
+
+const GOAL_OPTIONS = [
+  "Generate more qualified enquiries",
+  "Improve local visibility and Google Maps rankings",
+  "Fix indexing or technical SEO issues",
+  "Improve visibility in AI search",
+  "Plan a broader SEO campaign",
+];
 
 const INITIAL_FORM = {
-  brandName: "",
-  mail: "",
-  mobile: "",
-  name: "",
-  services: "",
-  emailMarketingConsent: false,
-  phoneWhatsappConsent: false,
+  email: "",
+  phone: "",
+  website: "",
+  goal: "",
 };
 
 export default function LocationContactPopup() {
   const titleId = useId();
+  const introId = useId();
   const closeBtnRef = useRef(null);
   const [open, setOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState(INITIAL_FORM);
-  const [toast, setToast] = useState({ show: false, message: "", type: "" });
 
   const markSeen = () => {
     try {
@@ -56,12 +53,34 @@ export default function LocationContactPopup() {
     }
     if (alreadySeen) return undefined;
 
-    const timer = setTimeout(() => {
+    let onVisible = null;
+
+    const openWhenVisible = () => {
+      if (document.hidden) return;
       setOpen(true);
       markSeen();
+    };
+
+    const timer = setTimeout(() => {
+      if (!document.hidden) {
+        openWhenVisible();
+        return;
+      }
+      onVisible = () => {
+        if (document.hidden) return;
+        document.removeEventListener("visibilitychange", onVisible);
+        onVisible = null;
+        openWhenVisible();
+      };
+      document.addEventListener("visibilitychange", onVisible);
     }, OPEN_DELAY_MS);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (onVisible) {
+        document.removeEventListener("visibilitychange", onVisible);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -82,250 +101,152 @@ export default function LocationContactPopup() {
     };
   }, [open]);
 
-  const showToast = (message, type) => {
-    setToast({ show: true, message, type });
-    setTimeout(() => setToast({ show: false, message: "", type: "" }), 4000);
-  };
-
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    try {
-      const utm = readUtmParams();
-      const submissionId = createSubmissionId();
-      const consentTimestamp = new Date().toISOString();
-      const pageUrl =
-        typeof window !== "undefined"
-          ? stripSensitiveQuery(window.location.href)
-          : "/";
+    const phone = formData.phone.trim();
+    const body = [
+      "Hi BrandStory, I’d like to discuss SEO for my business.",
+      "",
+      "Work email: " + formData.email,
+      ...(phone ? ["Phone: " + phone] : []),
+      "Website: " + formData.website,
+      "SEO priority: " + formData.goal,
+    ].join("\n");
 
-      const payload = {
-        brandName: formData.brandName,
-        mail: formData.mail,
-        mobile: formData.mobile,
-        name: formData.name,
-        services: formData.services,
-        budgetRange: DEFAULT_BUDGET,
-        submissionId,
-        formId: "location_contact_popup",
-        pageUrl,
-        noticeVersion: LEGAL_CONFIG.ENQUIRY_NOTICE_VERSION,
-        emailMarketingConsent: Boolean(formData.emailMarketingConsent),
-        phoneWhatsappConsent: LEGAL_CONFIG.FEATURE_MARKETING_PHONE_WHATSAPP
-          ? Boolean(formData.phoneWhatsappConsent)
-          : false,
-        consentTimestamp,
-        ...utm,
-      };
+    window.location.href =
+      "mailto:" +
+      CONTACT_EMAIL +
+      "?subject=" +
+      encodeURIComponent("SEO enquiry") +
+      "&body=" +
+      encodeURIComponent(body);
 
-      const response = await fetch("/monday-common", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (response.ok) {
-        showToast("Form submitted successfully!", "success");
-        setFormData(INITIAL_FORM);
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push(
-          buildLeadAnalyticsEvent({
-            formId: "location_contact_popup",
-            pageType: "location",
-            serviceCategory: "general",
-          })
-        );
-        closePopup();
-        setTimeout(() => {
-          window.location.href = "/thank-you";
-        }, 1200);
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        console.error("Submission failed:", errorData);
-        showToast("Failed to submit form. Please try again later.", "error");
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      showToast("An error occurred during submission.", "error");
-    } finally {
-      setIsSubmitting(false);
-    }
+    closePopup();
   };
 
-  if (!open && !toast.show) return null;
+  if (!open) return null;
 
   return (
-    <>
-      {open && (
-        <div
-          className={styles.overlay}
+    <div
+      className={styles.overlay}
+      onClick={closePopup}
+      role="presentation"
+    >
+      <div
+        className={styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={introId}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className={styles.closeBtn}
           onClick={closePopup}
-          role="presentation"
+          aria-label="Close SEO enquiry form"
         >
-          <div
-            className={styles.dialog}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              ref={closeBtnRef}
-              type="button"
-              className={styles.closeBtn}
-              onClick={closePopup}
-              aria-label="Close contact form"
-            >
-              ×
-            </button>
+          ×
+        </button>
 
-            <h2 id={titleId} className={styles.title}>
-              Get a Free Consultation
-            </h2>
-            <p className={styles.subtitle}>
-              Tell us a bit about your project and we will get back to you.
-            </p>
+        <div className={styles.intro}>
+          <div className={styles.eyebrow}>BRANDSTORY GLOBAL</div>
+          <h2 id={titleId} className={styles.title}>
+            Tell us what you want SEO to achieve
+          </h2>
+          <p id={introId} className={styles.subtitle}>
+            Share your website and top priority so our New York SEO team can
+            focus on what matters to your business.
+          </p>
+        </div>
 
-            <form
-              className={styles.form}
-              onSubmit={handleSubmit}
-              data-clarity-mask="true"
-            >
-              <div className={styles.inputGroup}>
-                <input
-                  name="brandName"
-                  value={formData.brandName}
-                  onChange={handleChange}
-                  type="text"
-                  placeholder="Name"
-                  className={styles.textInput}
-                  required
-                  autoComplete="name"
-                  data-clarity-mask="true"
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <input
-                  name="mail"
-                  value={formData.mail}
-                  onChange={handleChange}
-                  type="email"
-                  placeholder="Email"
-                  className={styles.textInput}
-                  required
-                  autoComplete="email"
-                  data-clarity-mask="true"
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <input
-                  name="mobile"
-                  value={formData.mobile}
-                  onChange={handleChange}
-                  type="tel"
-                  placeholder="Phone Number"
-                  className={styles.textInput}
-                  required
-                  autoComplete="tel"
-                  data-clarity-mask="true"
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <input
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  type="text"
-                  placeholder="Company Name"
-                  className={styles.textInput}
-                  required
-                  autoComplete="organization"
-                  data-clarity-mask="true"
-                />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <textarea
-                  name="services"
-                  value={formData.services}
-                  onChange={handleChange}
-                  placeholder="Requirement / Message"
-                  className={styles.textarea}
-                  required
-                  data-clarity-mask="true"
-                />
-              </div>
-
-              <p className={styles.notice}>
-                By submitting this form, you agree that BrandStory Global may use
-                the information you provide to respond to your enquiry. Details
-                are handled as described in our{" "}
-                <Link href="/privacy-policy">Privacy Policy</Link>.
-              </p>
-
-              <label className={styles.consent}>
-                <input
-                  name="emailMarketingConsent"
-                  type="checkbox"
-                  checked={formData.emailMarketingConsent}
-                  onChange={handleChange}
-                />
-                <span>
-                  I would like to receive marketing insights and updates by
-                  email. I can unsubscribe anytime.
-                </span>
-              </label>
-
-              {LEGAL_CONFIG.FEATURE_MARKETING_PHONE_WHATSAPP ? (
-                <label className={styles.consent}>
-                  <input
-                    name="phoneWhatsappConsent"
-                    type="checkbox"
-                    checked={formData.phoneWhatsappConsent}
-                    onChange={handleChange}
-                  />
-                  <span>
-                    I agree to receive marketing calls and WhatsApp messages at
-                    the number provided.
-                  </span>
-                </label>
-              ) : null}
-
-              <button
-                type="submit"
-                className={styles.submitBtn}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Submitting..." : "Get a Free Consultation"}
-              </button>
-            </form>
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit}
+          data-clarity-mask="true"
+        >
+          <div className={styles.contactFields}>
+            <label className={styles.field}>
+              Work email
+              <input
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                type="email"
+                placeholder="you@company.com"
+                required
+                autoComplete="email"
+                data-clarity-mask="true"
+              />
+            </label>
+            <label className={styles.field}>
+              <span>
+                Phone number <small>(optional)</small>
+              </span>
+              <input
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                type="tel"
+                placeholder="+1 (555) 000-0000"
+                autoComplete="tel"
+                data-clarity-mask="true"
+              />
+            </label>
           </div>
-        </div>
-      )}
 
-      {toast.show && (
-        <div
-          className={`${styles.toast} ${
-            toast.type === "success" ? styles.toastSuccess : styles.toastError
-          }`}
-          role="status"
-          aria-live="polite"
-        >
-          {toast.message}
-        </div>
-      )}
-    </>
+          <label className={styles.field}>
+            Website
+            <input
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              type="text"
+              placeholder="example.com"
+              required
+              autoComplete="url"
+              inputMode="url"
+              data-clarity-mask="true"
+            />
+          </label>
+
+          <label className={styles.field}>
+            What do you want to improve?
+            <select
+              name="goal"
+              value={formData.goal}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select your priority</option>
+              {GOAL_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <button type="submit" className={styles.submitBtn}>
+            Open email draft <span aria-hidden="true">→</span>
+          </button>
+          <p className={styles.note}>
+            Review and send the draft from your email app.
+          </p>
+        </form>
+
+        <p className={styles.phone}>
+          You can also call{" "}
+          <a href={`tel:${CONTACT_TEL}`}>{CONTACT_PHONE}</a>.
+        </p>
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,55 @@
+/* Nested block tags must inherit the section class sizes.
+   globals.css sets bare `p` / `ul li` to 24px, which beats
+   inheritance from a wrapper when content comes from BlocksRenderer. */
+
+.root p,
+.root li,
+.root h1,
+.root h2,
+.root h3,
+.root h4,
+.root h5,
+.root h6,
+.root blockquote {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+
+.root p,
+.root blockquote {
+  margin: 0 0 0.75em;
+}
+
+.root p:last-child,
+.root blockquote:last-child {
+  margin-bottom: 0;
+}
+
+.root ul,
+.root ol {
+  margin: 0 0 0.75em;
+  padding-left: 1.25em;
+}
+
+.root ul:last-child,
+.root ol:last-child {
+  margin-bottom: 0;
+}
+
+.root li {
+  margin: 0;
+}
+
+.root strong,
+.root b {
+  font-weight: 700;
+}
+
+.root em,
+.root i {
+  font-style: italic;
+}

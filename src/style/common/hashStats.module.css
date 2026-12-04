@@ -1,0 +1,74 @@
+/* Mirrored from public/brandstory-new-york.html .stats (final cascade) */
+
+.stats {
+  --brand-orange: #f15d22;
+  --on-orange: #16110e;
+
+  background: var(--brand-orange);
+  color: var(--on-orange);
+}
+
+.wrap {
+  box-sizing: border-box;
+  max-width: 1780px;
+  margin: 0 auto;
+  padding: clamp(24px, 2vw, 38px) 26px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+}
+
+.stat {
+  padding-inline: clamp(8px, 1.5vw, 28px);
+}
+
+.stat + .stat {
+  border-left: 1px solid #16110e45;
+}
+
+.value {
+  display: block;
+  margin: 0;
+  font-family: var(--font-family-bold), sans-serif;
+  font-size: clamp(36px, 3.5vw, 66px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--on-orange);
+}
+
+.label {
+  display: block;
+  margin: 0;
+  font-family: var(--font-family-gilory-regular), sans-serif;
+  font-size: clamp(16px, 1.15vw, 22px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--on-orange);
+}
+
+@media (max-width: 1000px) {
+  .stat + .stat {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .stat {
+    padding-inline: 8px;
+  }
+
+  .stat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .value {
+    font-size: 35px;
+  }
+}

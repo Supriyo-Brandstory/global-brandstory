@@ -17,6 +17,7 @@ import { StrapiOurCommitment } from "@/component/pages/strapi/strapiOurCommitmen
 import { StrapiAdv } from "@/component/pages/strapi/strapiAdv";
 import StrapiFaq from "@/component/pages/strapi/strapiFaq";
 import { StrapiBannerLocation } from "@/component/pages/strapi/strapiBannerLocation";
+import StrapiBannerConsultation from "@/component/pages/strapi/strapiBannerConsultation";
 import { StrapiWhyStrategic } from "@/component/pages/strapi/strapiWhyStrategic";
 import { StrapiThePeople } from "@/component/pages/strapi/strapiThePeople";
 import { StrapiWhatAeoMatters } from "@/component/pages/strapi/strapiWhatAeoMatters";
@@ -27,11 +28,12 @@ import { StrapiFirst30Days } from "@/component/pages/strapi/strapiFirst30Days";
 import { StrapiIndustryResults } from "@/component/pages/strapi/strapiIndustryResults";
 import { StrapiTeamPerformance } from "@/component/pages/strapi/strapiTeamPerformance";
 import { StrapiReviewsCta } from "@/component/pages/strapi/strapiReviewsCta";
-import CommonDivider from "@/component/pages/common/CommonDivider";
 import LocationContactPopup from "@/component/pages/common/LocationContactPopup";
+import { HASH_COMPONENT_MAP } from "@/component/pages/strapi/hash";
 
 const componentMap = {
     "section.banner": StrapiBannerLocation,
+    "section.banner-consultation": StrapiBannerConsultation,
     "section.accordion1": StrapiTest,
     "section.accordion2": RedifiningProfessionalStrapi,
     "section.outcome": CommonTwoCardWrapper,
@@ -54,6 +56,7 @@ const componentMap = {
     "section.industry-results": StrapiIndustryResults,
     "section.team-performance": StrapiTeamPerformance,
     "section.reviews-cta": StrapiReviewsCta,
+    ...HASH_COMPONENT_MAP,
 };
 
 /* ---------------- METADATA ---------------- */
@@ -134,26 +137,24 @@ export default async function ServicePage({ params }) {
 
     const latestBlogsResponse = await getLatestBlogs(10);
     const latestBlogs = latestBlogsResponse?.data || [];
+    const usesHash = sections.some(({ section }) =>
+        String(section?.__component || "").startsWith("hash.")
+    );
 
     return (
-        <main data-template="location">
-            {sections.map(({ section, index, Component }, i) => (
+        <main
+            data-template="location"
+            {...(usesHash ? { "data-hash": "true" } : {})}
+        >
+            {sections.map(({ section, index, Component }) => (
                 <Fragment key={`${section.__component}-${section.id || index}`}>
-                    {i > 0 && <CommonDivider />}
-                    <div className="py-10 md:py-14">
-                        <Component data={section} />
-                    </div>
+                    <Component data={section} />
                 </Fragment>
             ))}
-            {latestBlogs.length > 0 && (
-                <>
-                    {sections.length > 0 && <CommonDivider />}
-                    <div className="py-10 md:py-14">
-                        <LocationLatestBlogs blogs={latestBlogs} />
-                    </div>
-                </>
-            )}
-            <LocationContactPopup />
+            {usesHash ? null : latestBlogs.length > 0 ? (
+                <LocationLatestBlogs blogs={latestBlogs} />
+            ) : null}
+            {usesHash ? null : <LocationContactPopup />}
         </main>
     );
 }

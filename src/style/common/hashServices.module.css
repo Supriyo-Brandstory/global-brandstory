@@ -1,0 +1,224 @@
+/* Exact #services interactive cascade from public/brandstory-new-york.html */
+
+.section {
+  --accent: #ff5c39;
+  --brand-orange: #f15d22;
+  --section-muted: #cecece;
+
+  /* Final #services background */
+  background: radial-gradient(ellipse at 88% 0, #331a10, transparent 50%), #090909;
+  color: #fff;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+/* .wrap */
+.wrap {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 26px;
+}
+
+/* .section-lead — no max-width (title can span wrap) */
+.lead {
+  min-width: 0;
+}
+
+/* .eyebrow + .layout-section .eyebrow */
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-family-bold), Gilroy, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/*
+  h2 → .section-lead h2 → #services .section-lead h2 →
+  final h2, .section-lead h2 override
+*/
+.title {
+  margin: 10px 0 0;
+  max-width: none;
+  font-family: var(--font-family-bold), Gilroy, sans-serif;
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  color: #fff;
+  text-wrap: balance;
+}
+
+/* .intro + layout-section p + section-lead p:last-child */
+.intro {
+  margin: 0;
+  max-width: 760px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--section-muted);
+}
+
+.intro p,
+.desc p {
+  margin: 0 0 0.75em;
+}
+
+.intro p:last-child,
+.desc p:last-child {
+  margin-bottom: 0;
+}
+
+.richLink {
+  color: #ffa07e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.richLink:hover,
+.richLink:focus-visible {
+  color: #ffc2a8;
+  outline: none;
+}
+
+/* .service-index.is-interactive */
+.index {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.45fr);
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: clamp(22px, 3.5vw, 36px);
+}
+
+/* .service-choices */
+.choices {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #ffffff21;
+  border-radius: 16px;
+  background: #151311;
+}
+
+/* .service-choices button */
+.choice {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: #ffb49470;
+}
+
+/* .service-choices button[aria-pressed="true"] */
+.choiceActive {
+  background: var(--brand-orange);
+  color: #000;
+  font-weight: 700;
+}
+
+/* .service-index.is-interactive .service-line */
+.panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 46px);
+  border: 1px solid #f15d226b;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 100% 0, #552a1a, transparent 70%), #171413;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+/* .service-index.is-interactive .service-name h3 */
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-family-bold), Gilroy, sans-serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* #services .service-index.is-interactive .service-line p */
+.desc {
+  margin: 0;
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--section-muted);
+}
+
+/*
+  .service-outcome +
+  .service-index.is-interactive .service-outcome { margin-top: 8px }
+*/
+.outcomeBox {
+  margin-top: 8px;
+  padding: 12px;
+  border-left: 2px solid var(--brand-orange);
+  border-radius: 0 8px 8px 0;
+  background: #f15d2214;
+}
+
+/* .card .outcome + #services .service-outcome .outcome */
+.outcome {
+  margin: 0;
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.outcome strong,
+.outcome b {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* sibling <p> inside .service-outcome (same interactive p rules) */
+.outcomeExtra {
+  margin: 0;
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--section-muted);
+}
+
+.outcomeExtra strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    padding: 55px 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice {
+    padding: 8px;
+    font-size: 14px;
+  }
+}

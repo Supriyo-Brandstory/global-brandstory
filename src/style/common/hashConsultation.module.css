@@ -1,0 +1,241 @@
+/* #consultation-details — from public/brandstory-new-york.html */
+
+.section {
+  --brand-orange: #f15d22;
+  --on-orange: #16110e;
+  --rust: #ff5c39;
+  --muted: #ccc;
+  --ink: #f5f5f5;
+
+  background: #000;
+  color: #fff;
+  font-family: var(--font-family-gilory-regular), Gilroy, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* .wrap.consultation-layout */
+.layout {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(18px, 4vw, 50px);
+}
+
+/* .consultation-intro */
+.introCard {
+  padding: clamp(20px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border: 1px solid #f15d225e;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 100%, #6d321d, transparent 72%),
+    repeating-linear-gradient(135deg, transparent 0 32px, #ffffff0c 32px 33px),
+    #181311;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+/* .consultation-intro h2 — max 17ch; margin-bottom 15px over base h2 top */
+.title {
+  max-width: 17ch;
+  margin: 10px 0 15px;
+  font-size: clamp(28px, 4vw, 50px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+  text-transform: none;
+  color: #fff;
+}
+
+/* #consultation-details p → muted */
+.intro {
+  margin: 0 0 20px;
+  max-width: none;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: start;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.intro p,
+.findingDesc p {
+  margin: 0 0 0.75em;
+}
+
+.intro p:last-child,
+.findingDesc p:last-child {
+  margin-bottom: 0;
+}
+
+.richLink {
+  color: #ffa07e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.richLink:hover,
+.richLink:focus-visible {
+  color: #ffc2a8;
+  outline: none;
+}
+
+/* .consultation-intro .btn + .btn:not(.outline) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: var(--brand-orange);
+  color: var(--on-orange);
+  padding: 15px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  box-shadow: 0 9px 28px #ff4d1920;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 32px #ff4d1945;
+}
+
+.btn span {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* .consultation-findings */
+.findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid #ffffff30;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 10px;
+  transition: background-color 180ms ease;
+}
+
+.finding + .finding {
+  border-top: 1px solid #ffffff26;
+}
+
+.finding:hover {
+  background: #f15d2216;
+}
+
+.finding::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 7px 0 0 2px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  box-shadow: 0 0 0 3px #f15d2228;
+}
+
+.findingBody {
+  min-width: 0;
+}
+
+.findingTitle {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+  color: #fff;
+}
+
+.findingDesc {
+  margin: 0;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* Optional CMS table — keep below layout if present */
+.tableWrap {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 26px 80px;
+}
+
+.tablebox {
+  overflow-x: auto;
+  border: 1px solid #3d3d3d;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.th {
+  padding: 15px;
+  background: #222;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.td {
+  padding: 15px;
+  color: #e5e5e5;
+  border-bottom: 1px solid #3d3d3d;
+}
+
+.trAlt {
+  background: #141414;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 55px 22px;
+  }
+
+  .tableWrap {
+    padding: 0 22px 55px;
+  }
+}

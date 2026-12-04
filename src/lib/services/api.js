@@ -442,6 +442,13 @@ const LOCATION_SECTION_POPULATE = {
             "section.banner": {
               populate: "*",
             },
+            "section.banner-consultation": {
+              populate: {
+                buttons: true,
+                cardItems: true,
+                cardButton: true,
+              },
+            },
             "section.accordion1": {
               populate: "*",
             },
@@ -556,6 +563,110 @@ const LOCATION_SECTION_POPULATE = {
                     platformIcon: true,
                   },
                 },
+              },
+            },
+            "hash.hash-hero": {
+              populate: {
+                buttons: true,
+                consultationItems: true,
+              },
+            },
+            "hash.hash-stats": {
+              populate: {
+                items: true,
+              },
+            },
+            "hash.hash-partners": {
+              populate: {
+                logos: true,
+              },
+            },
+            "hash.hash-seo-gaps": {
+              populate: {
+                cards: true,
+              },
+            },
+            "hash.hash-results": {
+              populate: {
+                featuredImage: true,
+                cards: true,
+              },
+            },
+            "hash.hash-services": {
+              populate: {
+                items: true,
+              },
+            },
+            "hash.hash-search-intent": {
+              populate: {
+                items: true,
+              },
+            },
+            "hash.hash-process": {
+              populate: {
+                steps: true,
+                weeks: true,
+                measurements: {
+                  populate: {
+                    points: true,
+                  },
+                },
+              },
+            },
+            "hash.hash-industries": {
+              populate: {
+                items: true,
+              },
+            },
+            "hash.hash-city": {
+              populate: {
+                insights: true,
+                boroughs: {
+                  populate: {
+                    neighborhoods: true,
+                  },
+                },
+                image: true,
+              },
+            },
+            "hash.hash-team": {
+              populate: {
+                scenarios: {
+                  populate: {
+                    steps: true,
+                  },
+                },
+                promises: true,
+              },
+            },
+            "hash.hash-google-reviews": {
+              populate: {
+                reviews: true,
+              },
+            },
+            "hash.hash-pricing": {
+              populate: {
+                factors: true,
+              },
+            },
+            "hash.hash-consultation": {
+              populate: {
+                items: true,
+                tableHeaders: true,
+                tableRows: true,
+              },
+            },
+            "hash.hash-faq": {
+              populate: {
+                items: true,
+              },
+            },
+            "hash.hash-closing-cta": {
+              populate: "*",
+            },
+            "hash.hash-contact-popup": {
+              populate: {
+                priorities: true,
               },
             },
 };
