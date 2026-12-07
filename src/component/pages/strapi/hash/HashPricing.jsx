@@ -4,11 +4,6 @@ import { HashLink } from "./shared";
 import styles from "@/style/common/hashPricing.module.css";
 import HashRichText from "./HashRichText";
 
-const DEFAULT_CTA_LABEL = "Get a tailored proposal";
-const DEFAULT_CTA_URL = "https://brandstoryglobal.com/contact-us";
-const DEFAULT_INTRO =
-  "Pricing depends on website size, number of locations, and technical or content needs. A single-location business might start with its Google Business Profile and a few service pages. A large store may need its categories, filters, and product templates reviewed.";
-
 function hasRichContent(value) {
   if (!value) return false;
   if (typeof value === "string") return value.trim().length > 0;
@@ -17,31 +12,35 @@ function hasRichContent(value) {
 
 export default function HashPricing({ data }) {
   const factors = Array.isArray(data?.factors) ? data.factors : [];
-  const heading =
-    [data?.title, data?.orangeText].filter(Boolean).join(" ").trim() ||
-    "What Determines the Cost of New York SEO?";
-  const eyebrow = data?.eyebrow || "PRICING";
-  const intro = hasRichContent(data?.intro) ? data.intro : DEFAULT_INTRO;
-  const buttonLabel = data?.buttonLabel || DEFAULT_CTA_LABEL;
-  const buttonUrl = data?.buttonUrl || DEFAULT_CTA_URL;
+  const heading = [data?.title, data?.orangeText].filter(Boolean).join(" ").trim();
+  const eyebrow = data?.eyebrow || "";
+  const intro = hasRichContent(data?.intro) ? data.intro : null;
+  const buttonLabel = data?.buttonLabel || "";
+  const buttonUrl = data?.buttonUrl || "";
+
+  if (!eyebrow && !heading && !intro && !factors.length && !hasRichContent(data?.note)) {
+    return null;
+  }
 
   return (
     <section className={styles.section} id="pricing">
       <div className={styles.wrap}>
         <div className={styles.header}>
           <div className={styles.copy}>
-            <div className={styles.eyebrow}>{eyebrow}</div>
-            <h2 className={styles.title}>{heading}</h2>
+            {eyebrow ? <div className={styles.eyebrow}>{eyebrow}</div> : null}
+            {heading ? <h2 className={styles.title}>{heading}</h2> : null}
             <HashRichText
               content={intro}
               className={styles.intro}
               linkClassName={styles.richLink}
             />
           </div>
-          <HashLink href={buttonUrl} className={styles.btn}>
-            {buttonLabel}
-            <span aria-hidden="true">→</span>
-          </HashLink>
+          {buttonLabel && buttonUrl ? (
+            <HashLink href={buttonUrl} className={styles.btn}>
+              {buttonLabel}
+              <span aria-hidden="true">→</span>
+            </HashLink>
+          ) : null}
         </div>
 
         {factors.length > 0 ? (

@@ -72,7 +72,7 @@ export default function HashIndustries({ data }) {
                       aria-controls={`industry-panel-${index + 1}`}
                       onClick={() => setSelected(index)}
                     >
-                      {item?.title || `Industry ${index + 1}`}
+                      {item?.title || ""}
                     </button>
                   );
                 })}
@@ -110,7 +110,7 @@ export default function HashIndustries({ data }) {
                   open={index === 0}
                 >
                   <summary className={styles.summary}>
-                    {item?.title || `Industry ${index + 1}`}
+                    {item?.title || ""}
                   </summary>
                   <HashRichText
                     content={item?.description}

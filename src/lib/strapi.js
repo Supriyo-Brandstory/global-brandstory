@@ -1,8 +1,21 @@
 import { notFound } from "next/navigation";
+import { draftMode } from "next/headers";
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || "http://127.0.0.1:1337";
 const STRAPI_TOKEN = process.env.STRAPI_PROD_API_TOKEN;
 // const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
+
+async function withDraftStatus(endpoint) {
+  try {
+    const { isEnabled } = await draftMode();
+    if (!isEnabled || /(?:\?|&)status=/.test(endpoint)) {
+      return endpoint;
+    }
+    return `${endpoint}${endpoint.includes("?") ? "&" : "?"}status=draft`;
+  } catch {
+    return endpoint;
+  }
+}
 
 function buildHeaders(extra = {}) {
   return {
@@ -15,7 +28,8 @@ function buildHeaders(extra = {}) {
 /** Same request as fetchStrapi but returns the error instead of calling notFound(). */
 export async function fetchStrapiSafe(endpoint, options = {}) {
   try {
-    const res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
+    const resolvedEndpoint = await withDraftStatus(endpoint);
+    const res = await fetch(`${STRAPI_URL}/api/${resolvedEndpoint}`, {
       ...options,
       headers: buildHeaders(options.headers),
       next: { revalidate: 0 },
@@ -43,7 +57,8 @@ export async function fetchStrapiSafe(endpoint, options = {}) {
 export async function fetchStrapi(endpoint, options = {}) {
   let res;
   try {
-    res = await fetch(`${STRAPI_URL}/api/${endpoint}`, {
+    const resolvedEndpoint = await withDraftStatus(endpoint);
+    res = await fetch(`${STRAPI_URL}/api/${resolvedEndpoint}`, {
       ...options,
       headers: buildHeaders(options.headers),
       // Enable ISR or revalidation

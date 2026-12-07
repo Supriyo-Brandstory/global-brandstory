@@ -4,17 +4,6 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import styles from "@/style/common/hashContactPopup.module.css";
 
 const SESSION_KEY = "bsg_hash_contact_popup_seen";
-const DEFAULT_DELAY_MS = 12000;
-const DEFAULT_CONTACT_EMAIL = "contact@brandstoryglobal.com";
-const DEFAULT_CONTACT_PHONE = "+1 714 599 0207";
-const DEFAULT_PRIORITIES = [
-  "Generate more qualified enquiries",
-  "Improve local visibility and Google Maps rankings",
-  "Fix indexing or technical SEO issues",
-  "Improve visibility in AI search",
-  "Plan a broader SEO campaign",
-];
-
 const INITIAL_FORM = {
   email: "",
   phone: "",
@@ -64,36 +53,32 @@ export default function HashContactPopup({ data }) {
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState(INITIAL_FORM);
 
-  const eyebrow = data?.eyebrow || "BRANDSTORY GLOBAL";
-  const title = data?.title || "Tell us what you want SEO to achieve";
-  const description =
-    data?.description ||
-    "Share your website and top priority so our New York SEO team can focus on what matters to your business.";
-  const emailLabel = data?.emailLabel || "Work email";
-  const emailPlaceholder = data?.emailPlaceholder || "you@company.com";
-  const phoneLabel = data?.phoneLabel || "Phone number";
-  const phonePlaceholder = data?.phonePlaceholder || "+1 (555) 000-0000";
-  const websiteLabel = data?.websiteLabel || "Website";
-  const websitePlaceholder = data?.websitePlaceholder || "example.com";
-  const goalLabel = data?.goalLabel || "What do you want to improve?";
-  const goalPlaceholder = data?.goalPlaceholder || "Select your priority";
-  const buttonLabel = data?.buttonLabel || "Open email draft";
-  const note =
-    data?.note || "Review and send the draft from your email app.";
-  const contactEmail = data?.contactEmail || DEFAULT_CONTACT_EMAIL;
-  const contactPhone = data?.contactPhone || DEFAULT_CONTACT_PHONE;
-  const phoneNote = data?.phoneNote || `You can also call ${contactPhone}.`;
-  const emailSubject = data?.emailSubject || "SEO enquiry";
+  const eyebrow = data?.eyebrow || "";
+  const title = data?.title || "";
+  const description = data?.description || "";
+  const emailLabel = data?.emailLabel || "";
+  const emailPlaceholder = data?.emailPlaceholder || "";
+  const phoneLabel = data?.phoneLabel || "";
+  const phonePlaceholder = data?.phonePlaceholder || "";
+  const websiteLabel = data?.websiteLabel || "";
+  const websitePlaceholder = data?.websitePlaceholder || "";
+  const goalLabel = data?.goalLabel || "";
+  const goalPlaceholder = data?.goalPlaceholder || "";
+  const buttonLabel = data?.buttonLabel || "";
+  const note = data?.note || "";
+  const contactEmail = data?.contactEmail || "";
+  const contactPhone = data?.contactPhone || "";
+  const phoneNote = data?.phoneNote || "";
+  const emailSubject = data?.emailSubject || "";
   const openDelayMs =
     Number.isFinite(Number(data?.openDelayMs)) && Number(data.openDelayMs) >= 0
       ? Number(data.openDelayMs)
-      : DEFAULT_DELAY_MS;
+      : null;
 
   const priorities = useMemo(() => {
-    const fromCms = Array.isArray(data?.priorities)
+    return Array.isArray(data?.priorities)
       ? data.priorities.map((item) => item?.title).filter(Boolean)
       : [];
-    return fromCms.length ? fromCms : DEFAULT_PRIORITIES;
   }, [data?.priorities]);
 
   const markSeen = () => {
@@ -110,6 +95,8 @@ export default function HashContactPopup({ data }) {
   };
 
   useEffect(() => {
+    if (openDelayMs == null || !contactEmail || !title) return undefined;
+
     let alreadySeen = false;
     try {
       alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
@@ -146,7 +133,7 @@ export default function HashContactPopup({ data }) {
         document.removeEventListener("visibilitychange", onVisible);
       }
     };
-  }, [openDelayMs]);
+  }, [openDelayMs, contactEmail, title]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -184,6 +171,8 @@ export default function HashContactPopup({ data }) {
       "SEO priority: " + formData.goal,
     ].join("\n");
 
+    if (!contactEmail) return;
+
     window.location.href =
       "mailto:" +
       contactEmail +
@@ -195,7 +184,7 @@ export default function HashContactPopup({ data }) {
     closePopup();
   };
 
-  if (!open) return null;
+  if (!open || !title || !contactEmail) return null;
 
   return (
     <div

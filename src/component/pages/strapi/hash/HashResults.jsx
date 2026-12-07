@@ -6,13 +6,9 @@ import { HashLink, resolveMediaUrl } from "./shared";
 import HashRichText from "./HashRichText";
 import styles from "@/style/common/hashResults.module.css";
 
-const DEFAULT_CHART = [
-  { title: "Organic traffic", multiplier: "3.5×", height: "87.5%" },
-  { title: "Course enquiries", multiplier: "2.8×", height: "70%" },
-];
-
 export default function HashResults({ data }) {
   const cards = Array.isArray(data?.cards) ? data.cards : [];
+  const chartBars = Array.isArray(data?.chartBars) ? data.chartBars : [];
   const featuredSrc = resolveMediaUrl(data?.featuredImage);
   const heading =
     [data?.title, data?.orangeText].filter(Boolean).join(" ").trim() || null;
@@ -92,33 +88,37 @@ export default function HashResults({ data }) {
                     sizes="(max-width:768px) 100vw, 40vw"
                   />
                 </div>
-              ) : (
+              ) : chartBars.length > 0 ? (
                 <div
                   ref={chartRef}
                   className={`${styles.chart}${chartInView ? ` ${styles.chartInView}` : ""}`}
                   aria-hidden="true"
                 >
-                  {DEFAULT_CHART.map((item) => (
-                    <div key={item.title} className={styles.comparison}>
-                      <h4 className={styles.comparisonTitle}>{item.title}</h4>
-                      <p className={styles.multiplier}>{item.multiplier}</p>
+                  {chartBars.map((item, index) => (
+                    <div key={item?.id || item?.title || index} className={styles.comparison}>
+                      {item?.title ? (
+                        <h4 className={styles.comparisonTitle}>{item.title}</h4>
+                      ) : null}
+                      {item?.multiplier ? (
+                        <p className={styles.multiplier}>{item.multiplier}</p>
+                      ) : null}
                       <div className={styles.columns}>
                         <span
                           className={`${styles.column} ${styles.baseline}`}
                         />
                         <span
                           className={`${styles.column} ${styles.resultCol}`}
-                          style={{ "--column-height": item.height }}
+                          style={{ "--column-height": item?.height || "50%" }}
                         />
                       </div>
                       <div className={styles.columnLabels}>
-                        <span>1× baseline</span>
-                        <span>Result</span>
+                        <span>{data?.chartBaselineLabel || ""}</span>
+                        <span>{data?.chartResultLabel || ""}</span>
                       </div>
                     </div>
                   ))}
                 </div>
-              )}
+              ) : null}
             </div>
           </article>
         ) : null}

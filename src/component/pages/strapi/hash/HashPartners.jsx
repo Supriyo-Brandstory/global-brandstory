@@ -3,22 +3,6 @@
 import { normalizeMediaList, resolveMediaUrl } from "./shared";
 import styles from "@/style/common/hashPartners.module.css";
 
-/** Fallback logos matching homepage carousel + NY partners list */
-const FALLBACK_LOGOS = [
-  { src: "/images/clientlogo/white-gold.svg", alt: "White Gold" },
-  { src: "/images/clientlogo/secure-ends.svg", alt: "Secur-Ends" },
-  { src: "/images/clientlogo/sobha.svg", alt: "Sobha" },
-  { src: "/images/clientlogo/flipkart.svg", alt: "Flipkart" },
-  { src: "/images/clientlogo/amazon-flex.svg", alt: "Amazon Flex" },
-  { src: "/images/clientlogo/deloiite.svg", alt: "Deloitte" },
-  { src: "/images/clientlogo/siemans.svg", alt: "Siemens" },
-  { src: "/images/clientlogo/merceddes-benz.svg", alt: "Mercedes-Benz" },
-  { src: "/images/clientlogo/warner.svg", alt: "Warner Bros. Discovery" },
-  { src: "/images/clientlogo/crowdstrike.svg", alt: "CrowdStrike" },
-  { src: "/images/clientlogo/decatholn.svg", alt: "Decathlon" },
-  { src: "/images/clientlogo/applo.svg", alt: "Apollo Hospitals" },
-];
-
 function buildLoopSet(logos) {
   const minItems = 8;
   const set = [...logos];
@@ -29,20 +13,19 @@ function buildLoopSet(logos) {
 }
 
 export default function HashPartners({ data }) {
-  const strapiLogos = normalizeMediaList(data?.logos)
+  const logos = normalizeMediaList(data?.logos)
     .map((item) => {
       const src = resolveMediaUrl(item);
       const media = item?.attributes || item;
       if (!src) return null;
       return {
         src,
-        alt: media?.alternativeText || media?.name || "Partner logo",
+        alt: media?.alternativeText || media?.name || "",
       };
     })
     .filter(Boolean);
 
-  const logos = strapiLogos.length > 0 ? strapiLogos : FALLBACK_LOGOS;
-  const label = data?.label || "Brands BrandStory has partnered with";
+  const label = data?.label?.trim?.() || data?.label || "";
 
   if (!logos.length) return null;
 
@@ -50,8 +33,8 @@ export default function HashPartners({ data }) {
   const track = [...loopSet, ...loopSet];
 
   return (
-    <section className={styles.section} aria-label={label}>
-      <small className={styles.label}>{label}</small>
+    <section className={styles.section} aria-label={label || "Partners"}>
+      {label ? <small className={styles.label}>{label}</small> : null}
 
       <div className={styles.marquee}>
         <div className={styles.track}>

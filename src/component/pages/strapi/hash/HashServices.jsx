@@ -72,7 +72,7 @@ export default function HashServices({ data }) {
                     aria-controls={`seo-service-${index + 1}`}
                     onClick={() => setSelected(index)}
                   >
-                    {item?.title || `Service ${index + 1}`}
+                    {item?.title || ""}
                   </button>
                 );
               })}

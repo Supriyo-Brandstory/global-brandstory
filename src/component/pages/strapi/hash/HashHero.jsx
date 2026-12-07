@@ -26,9 +26,6 @@ function renderConsultationNote(note) {
   );
 }
 
-const DEFAULT_CONSULTATION_DESCRIPTION =
-  "Share your priority services and target areas so we can identify where to focus first.";
-
 function plainTextFromBlocks(value) {
   if (!value) return "";
   if (typeof value === "string") return value.trim();
@@ -60,7 +57,7 @@ export default function HashHero({ data }) {
   const consultationDescription =
     data?.consultationDescription?.trim?.() ||
     data?.consultationDescription ||
-    DEFAULT_CONSULTATION_DESCRIPTION;
+    "";
 
   const [motionPaused, setMotionPaused] = useState(false);
   const [showMotionToggle, setShowMotionToggle] = useState(false);
@@ -120,13 +117,14 @@ export default function HashHero({ data }) {
               {buttons.map((btn, index) => {
                 const isOutline =
                   btn?.variant === "outline" || (!btn?.variant && index > 0);
+                if (!btn?.buttonLabel) return null;
                 return (
                   <HashLink
                     key={btn?.id || index}
                     href={btn?.buttonUrl || "#"}
                     className={isOutline ? styles.btnOutline : styles.btnPrimary}
                   >
-                    {btn?.buttonLabel || "Learn more"}
+                    {btn.buttonLabel}
                   </HashLink>
                 );
               })}
@@ -153,7 +151,9 @@ export default function HashHero({ data }) {
             <h2 className={styles.cardTitle}>{data.consultationTitle}</h2>
           ) : null}
 
-          <p className={styles.cardDescription}>{consultationDescription}</p>
+          {consultationDescription ? (
+            <p className={styles.cardDescription}>{consultationDescription}</p>
+          ) : null}
 
           {consultationItems.length > 0 ? (
             <ul className={styles.checklist}>
@@ -178,7 +178,7 @@ export default function HashHero({ data }) {
 
           {data?.consultationButtonLabel ? (
             <HashLink
-              href={data.consultationButtonUrl || "/contact-us"}
+              href={data.consultationButtonUrl || "#"}
               className={styles.cardButton}
             >
               {data.consultationButtonLabel}

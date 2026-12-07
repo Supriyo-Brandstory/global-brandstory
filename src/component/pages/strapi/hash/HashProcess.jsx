@@ -191,9 +191,11 @@ export default function HashProcess({ data }) {
               data?.measurementIntro ||
               reportRows.length > 0) && (
               <div className={styles.measurementLead}>
-                <div className={styles.measurementEyebrow}>
-                  {data?.measurementEyebrow || "MEASUREMENT"}
-                </div>
+                {data?.measurementEyebrow ? (
+                  <div className={styles.measurementEyebrow}>
+                    {data.measurementEyebrow}
+                  </div>
+                ) : null}
                 {data?.measurementTitle ? (
                   <h3 className={styles.measurementTitle} id="reporting-heading">
                     {data.measurementTitle}
@@ -218,19 +220,18 @@ export default function HashProcess({ data }) {
               >
                 <table className={styles.table}>
                   <caption className={styles.caption}>
-                    {data?.measurementCaption ||
-                      "What we track and how it informs your next SEO decision"}
+                    {data?.measurementCaption || ""}
                   </caption>
                   <thead>
                     <tr>
                       <th scope="col">
-                        {data?.measurementCol1 || "Reporting area"}
+                        {data?.measurementCol1 || ""}
                       </th>
                       <th scope="col">
-                        {data?.measurementCol2 || "What we measure"}
+                        {data?.measurementCol2 || ""}
                       </th>
                       <th scope="col">
-                        {data?.measurementCol3 || "How we use it"}
+                        {data?.measurementCol3 || ""}
                       </th>
                     </tr>
                   </thead>

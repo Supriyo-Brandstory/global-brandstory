@@ -589,6 +589,7 @@ const LOCATION_SECTION_POPULATE = {
             "hash.hash-results": {
               populate: {
                 featuredImage: true,
+                chartBars: true,
                 cards: true,
               },
             },
