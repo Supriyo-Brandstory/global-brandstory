@@ -667,7 +667,7 @@ const LOCATION_SECTION_POPULATE = {
             },
             "hash.hash-contact-popup": {
               populate: {
-                priorities: true,
+                services: true,
               },
             },
 };

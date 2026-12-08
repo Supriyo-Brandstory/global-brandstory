@@ -76,7 +76,7 @@ export default function HashCity({ data }) {
   const insights = Array.isArray(data?.insights) ? data.insights : [];
   const boroughs = Array.isArray(data?.boroughs) ? data.boroughs : [];
   const heading = [data?.title, data?.orangeText].filter(Boolean).join(" ").trim();
-  const imageUrl = mediaUrl(data?.image);
+  const imageUrl = mediaUrl(data?.image) || "/hash-city-new-york.webp";
   const allLabel = data?.boroughsAllLabel || "";
   const browseLabel = data?.browseLocalLabel || "";
   const browseUrl = data?.browseLocalUrl || "";
@@ -138,22 +138,26 @@ export default function HashCity({ data }) {
             />
 
             {insights.length > 0 ? (
-              <div className={styles.insights}>
+              <div className={styles.index}>
                 {insights.map((item, index) => (
-                  <article key={item?.id || index} className={styles.insight}>
+                  <article key={item?.id || index} className={styles.line}>
                     {item?.title ? (
-                      <h3 className={styles.insightTitle}>{item.title}</h3>
-                    ) : null}
-                    <HashRichText
-                      content={item?.description}
-                      className={styles.insightDesc}
-                      linkClassName={styles.richLink}
-                    />
-                    {formatSource(item?.source) ? (
-                      <small className={styles.insightSource}>
-                        {formatSource(item.source)}
-                      </small>
-                    ) : null}
+                      <h3 className={styles.lineTitle}>{item.title}</h3>
+                    ) : (
+                      <h3 className={styles.lineTitle}>&nbsp;</h3>
+                    )}
+                    <div className={styles.lineDesc}>
+                      <HashRichText
+                        content={item?.description}
+                        className={styles.lineDescBody}
+                        linkClassName={styles.richLink}
+                      />
+                      {formatSource(item?.source) ? (
+                        <small className={styles.source}>
+                          {formatSource(item.source)}
+                        </small>
+                      ) : null}
+                    </div>
                   </article>
                 ))}
               </div>

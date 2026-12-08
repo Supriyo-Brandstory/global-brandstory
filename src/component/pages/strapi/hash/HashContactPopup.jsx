@@ -1,14 +1,18 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import styles from "@/style/common/hashContactPopup.module.css";
 
 const SESSION_KEY = "bsg_hash_contact_popup_seen";
 const INITIAL_FORM = {
+  name: "",
   email: "",
   phone: "",
-  website: "",
-  goal: "",
+  company: "",
+  services: [],
+  help: "",
+  marketingConsent: false,
 };
 
 function toTelHref(phone) {
@@ -46,9 +50,45 @@ function renderPhoneNote(note, phone) {
   );
 }
 
+function renderPrivacyNotice(notice, policyLabel, policyUrl) {
+  const text = String(notice || "").trim();
+  if (!text) return null;
+
+  const label = String(policyLabel || "").trim();
+  const href = String(policyUrl || "").trim() || "/privacy-policy";
+
+  if (label && text.includes(label)) {
+    const [before, after] = text.split(label);
+    return (
+      <p className={styles.privacy}>
+        {before}
+        <Link href={href} className={styles.privacyLink}>
+          {label}
+        </Link>
+        {after}
+      </p>
+    );
+  }
+
+  return (
+    <p className={styles.privacy}>
+      {text}
+      {label ? (
+        <>
+          {" "}
+          <Link href={href} className={styles.privacyLink}>
+            {label}
+          </Link>
+        </>
+      ) : null}
+    </p>
+  );
+}
+
 export default function HashContactPopup({ data }) {
   const titleId = useId();
   const introId = useId();
+  const servicesId = useId();
   const closeBtnRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState(INITIAL_FORM);
@@ -56,14 +96,21 @@ export default function HashContactPopup({ data }) {
   const eyebrow = data?.eyebrow || "";
   const title = data?.title || "";
   const description = data?.description || "";
+  const nameLabel = data?.nameLabel || "";
+  const namePlaceholder = data?.namePlaceholder || "";
   const emailLabel = data?.emailLabel || "";
   const emailPlaceholder = data?.emailPlaceholder || "";
   const phoneLabel = data?.phoneLabel || "";
   const phonePlaceholder = data?.phonePlaceholder || "";
-  const websiteLabel = data?.websiteLabel || "";
-  const websitePlaceholder = data?.websitePlaceholder || "";
-  const goalLabel = data?.goalLabel || "";
-  const goalPlaceholder = data?.goalPlaceholder || "";
+  const companyLabel = data?.companyLabel || "";
+  const companyPlaceholder = data?.companyPlaceholder || "";
+  const servicesLabel = data?.servicesLabel || "";
+  const helpLabel = data?.helpLabel || "";
+  const helpPlaceholder = data?.helpPlaceholder || "";
+  const privacyNotice = data?.privacyNotice || "";
+  const privacyPolicyLabel = data?.privacyPolicyLabel || "";
+  const privacyPolicyUrl = data?.privacyPolicyUrl || "";
+  const marketingConsentLabel = data?.marketingConsentLabel || "";
   const buttonLabel = data?.buttonLabel || "";
   const note = data?.note || "";
   const contactEmail = data?.contactEmail || "";
@@ -75,11 +122,14 @@ export default function HashContactPopup({ data }) {
       ? Number(data.openDelayMs)
       : null;
 
-  const priorities = useMemo(() => {
-    return Array.isArray(data?.priorities)
-      ? data.priorities.map((item) => item?.title).filter(Boolean)
-      : [];
-  }, [data?.priorities]);
+  const serviceOptions = useMemo(() => {
+    const list = Array.isArray(data?.services)
+      ? data.services
+      : Array.isArray(data?.priorities)
+        ? data.priorities
+        : [];
+    return list.map((item) => item?.title).filter(Boolean);
+  }, [data?.services, data?.priorities]);
 
   const markSeen = () => {
     try {
@@ -154,30 +204,50 @@ export default function HashContactPopup({ data }) {
   }, [open]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const toggleService = (service) => {
+    setFormData((prev) => {
+      const selected = prev.services.includes(service)
+        ? prev.services.filter((item) => item !== service)
+        : [...prev.services, service];
+      return { ...prev, services: selected };
+    });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const phone = formData.phone.trim();
-    const body = [
-      "Hi BrandStory, I’d like to discuss SEO for my business.",
-      "",
-      "Work email: " + formData.email,
-      ...(phone ? ["Phone: " + phone] : []),
-      "Website: " + formData.website,
-      "SEO priority: " + formData.goal,
-    ].join("\n");
-
     if (!contactEmail) return;
+    if (serviceOptions.length > 0 && formData.services.length === 0) return;
+
+    const phone = formData.phone.trim();
+    const company = formData.company.trim();
+    const help = formData.help.trim();
+    const body = [
+      "Hi BrandStory, I'd like a free consultation.",
+      "",
+      "Name: " + formData.name.trim(),
+      "Email: " + formData.email.trim(),
+      ...(phone ? ["Phone: " + phone] : []),
+      ...(company ? ["Company: " + company] : []),
+      ...(formData.services.length
+        ? ["Services: " + formData.services.join(", ")]
+        : []),
+      ...(help ? ["How we can help: " + help] : []),
+      "Marketing updates: " + (formData.marketingConsent ? "Yes" : "No"),
+    ].join("\n");
 
     window.location.href =
       "mailto:" +
       contactEmail +
       "?subject=" +
-      encodeURIComponent(emailSubject) +
+      encodeURIComponent(emailSubject || "Free consultation request") +
       "&body=" +
       encodeURIComponent(body);
 
@@ -197,7 +267,7 @@ export default function HashContactPopup({ data }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        aria-describedby={introId}
+        aria-describedby={description ? introId : undefined}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -205,7 +275,7 @@ export default function HashContactPopup({ data }) {
           type="button"
           className={styles.closeBtn}
           onClick={closePopup}
-          aria-label="Close SEO enquiry form"
+          aria-label="Close consultation form"
         >
           ×
         </button>
@@ -229,6 +299,19 @@ export default function HashContactPopup({ data }) {
         >
           <div className={styles.contactFields}>
             <label className={styles.field}>
+              {nameLabel}
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                type="text"
+                placeholder={namePlaceholder}
+                required
+                autoComplete="name"
+                data-clarity-mask="true"
+              />
+            </label>
+            <label className={styles.field}>
               {emailLabel}
               <input
                 name="email"
@@ -242,9 +325,7 @@ export default function HashContactPopup({ data }) {
               />
             </label>
             <label className={styles.field}>
-              <span>
-                {phoneLabel} <small>(optional)</small>
-              </span>
+              {phoneLabel}
               <input
                 name="phone"
                 value={formData.phone}
@@ -255,42 +336,91 @@ export default function HashContactPopup({ data }) {
                 data-clarity-mask="true"
               />
             </label>
+            <label className={styles.field}>
+              {companyLabel}
+              <input
+                name="company"
+                value={formData.company}
+                onChange={handleChange}
+                type="text"
+                placeholder={companyPlaceholder}
+                autoComplete="organization"
+                data-clarity-mask="true"
+              />
+            </label>
           </div>
 
+          {serviceOptions.length > 0 ? (
+            <fieldset className={styles.services}>
+              {servicesLabel ? (
+                <legend id={servicesId} className={styles.servicesLabel}>
+                  {servicesLabel}
+                </legend>
+              ) : null}
+              <div
+                className={styles.servicePills}
+                role="group"
+                aria-labelledby={servicesLabel ? servicesId : undefined}
+              >
+                {serviceOptions.map((service) => {
+                  const selected = formData.services.includes(service);
+                  return (
+                    <button
+                      key={service}
+                      type="button"
+                      className={
+                        selected
+                          ? `${styles.servicePill} ${styles.servicePillActive}`
+                          : styles.servicePill
+                      }
+                      aria-pressed={selected}
+                      onClick={() => toggleService(service)}
+                    >
+                      {selected ? (
+                        <span className={styles.check} aria-hidden="true">
+                          ✓
+                        </span>
+                      ) : null}
+                      {service}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ) : null}
+
           <label className={styles.field}>
-            {websiteLabel}
-            <input
-              name="website"
-              value={formData.website}
+            {helpLabel}
+            <textarea
+              name="help"
+              value={formData.help}
               onChange={handleChange}
-              type="text"
-              placeholder={websitePlaceholder}
-              required
-              autoComplete="url"
-              inputMode="url"
+              placeholder={helpPlaceholder}
+              rows={4}
               data-clarity-mask="true"
             />
           </label>
 
-          <label className={styles.field}>
-            {goalLabel}
-            <select
-              name="goal"
-              value={formData.goal}
-              onChange={handleChange}
-              required
-            >
-              <option value="">{goalPlaceholder}</option>
-              {priorities.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
+          {renderPrivacyNotice(
+            privacyNotice,
+            privacyPolicyLabel,
+            privacyPolicyUrl
+          )}
+
+          {marketingConsentLabel ? (
+            <label className={styles.consent}>
+              <input
+                name="marketingConsent"
+                type="checkbox"
+                checked={formData.marketingConsent}
+                onChange={handleChange}
+              />
+              <span>{marketingConsentLabel}</span>
+            </label>
+          ) : null}
 
           <button type="submit" className={styles.submitBtn}>
-            {buttonLabel} <span aria-hidden="true">→</span>
+            {buttonLabel}
           </button>
           {note ? <p className={styles.note}>{note}</p> : null}
         </form>
