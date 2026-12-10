@@ -9,6 +9,7 @@ import HashProcess from "./HashProcess";
 import HashIndustries from "./HashIndustries";
 import HashCity from "./HashCity";
 import HashTeam from "./HashTeam";
+import HashTeamPerformance from "./HashTeamPerformance";
 import HashGoogleReviews from "./HashGoogleReviews";
 import HashPricing from "./HashPricing";
 import HashConsultation from "./HashConsultation";
@@ -28,6 +29,7 @@ export {
   HashIndustries,
   HashCity,
   HashTeam,
+  HashTeamPerformance,
   HashGoogleReviews,
   HashPricing,
   HashConsultation,
@@ -48,6 +50,7 @@ export const HASH_COMPONENT_MAP = {
   "hash.hash-industries": HashIndustries,
   "hash.hash-city": HashCity,
   "hash.hash-team": HashTeam,
+  "hash.hash-team-performance": HashTeamPerformance,
   "hash.hash-google-reviews": HashGoogleReviews,
   "hash.hash-pricing": HashPricing,
   "hash.hash-consultation": HashConsultation,

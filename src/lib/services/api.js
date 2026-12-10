@@ -630,6 +630,16 @@ const LOCATION_SECTION_POPULATE = {
                 image: true,
               },
             },
+            "hash.hash-team-performance": {
+              populate: {
+                image: true,
+                cards: {
+                  populate: {
+                    icon: true,
+                  },
+                },
+              },
+            },
             "hash.hash-team": {
               populate: {
                 scenarios: {
