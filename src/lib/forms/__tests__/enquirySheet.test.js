@@ -99,4 +99,52 @@ describe("appendEnquiryToSheet", () => {
     );
     expect(String(global.fetch.mock.calls[3][0])).toContain(":append");
   });
+
+  it("appends every lead column when headers already exist and range is A1", async () => {
+    global.fetch.mockImplementation(async (url, options = {}) => {
+      const href = String(url);
+      if (href.includes("oauth2.googleapis.com/token")) {
+        return {
+          ok: true,
+          json: async () => ({ access_token: "token-2", expires_in: 3600 }),
+        };
+      }
+
+      if (href.includes(":append")) {
+        const body = JSON.parse(options.body);
+        return {
+          ok: true,
+          json: async () => ({
+            updates: { updatedRange: `A3:${body.values[0].length}` },
+          }),
+        };
+      }
+
+      const range = decodeURIComponent(href.split("/values/")[1] || "");
+      if (range === "A1" || range.startsWith("A1?")) {
+        return {
+          ok: true,
+          json: async () => ({ values: [["Timestamp"]] }),
+        };
+      }
+
+      return {
+        ok: true,
+        json: async () => ({ values: [SHEET_HEADERS] }),
+      };
+    });
+
+    await appendEnquiryToSheet(enquiry);
+
+    const appendCall = global.fetch.mock.calls.find(([url]) =>
+      String(url).includes(":append")
+    );
+    const body = JSON.parse(appendCall[1].body);
+
+    expect(body.values[0]).toHaveLength(SHEET_HEADERS.length);
+    expect(body.values[0][SHEET_HEADERS.indexOf("Email")]).toBe(
+      "alex@example.com"
+    );
+    expect(body.values[0][SHEET_HEADERS.indexOf("Name")]).toBe("Haroon Test");
+  });
 });

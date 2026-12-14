@@ -144,6 +144,26 @@ function valuesUrl(spreadsheetId, range, suffix = "") {
   )}/values/${encodeURIComponent(range)}${suffix}`;
 }
 
+function headerLookupRange(range) {
+  const value = String(range || "A1");
+  const sheetPrefix = value.includes("!")
+    ? value.slice(0, value.indexOf("!") + 1)
+    : "";
+  return `${sheetPrefix}1:1`;
+}
+
+function resolveSheetHeaders(headerRow) {
+  const headers = headerRow.filter(Boolean);
+  if (!headers.length) return SHEET_HEADERS;
+  if (
+    headers.length < SHEET_HEADERS.length &&
+    headers[0] === SHEET_HEADERS[0]
+  ) {
+    return SHEET_HEADERS;
+  }
+  return headerRow;
+}
+
 export async function appendEnquiryToSheet(enquiry) {
   const config = readSheetConfig();
   if (!config.email || !config.privateKey) {
@@ -154,12 +174,12 @@ export async function appendEnquiryToSheet(enquiry) {
   const headerRange = config.range;
   const existing = await sheetsRequest(
     token,
-    valuesUrl(config.spreadsheetId, headerRange)
+    valuesUrl(config.spreadsheetId, headerLookupRange(headerRange))
   );
   const headerRow = Array.isArray(existing.values?.[0])
     ? existing.values[0].map((cell) => String(cell || "").trim())
     : [];
-  const headers = headerRow.some(Boolean) ? headerRow : SHEET_HEADERS;
+  const headers = resolveSheetHeaders(headerRow);
 
   if (!headerRow.some(Boolean)) {
     await sheetsRequest(
