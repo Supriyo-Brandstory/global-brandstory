@@ -17,6 +17,18 @@ BrandStory Global custom CMP + legal pack setup.
 | `MONDAY_API_TOKEN` | Server-only monday API token |
 | `MONDAY_BOARD_ID` | Sales enquiry board (optional override) |
 | `MONDAY_GROUP_ID` | Sales enquiry group (optional override) |
+| `SMTP_HOST` | Google SMTP host (`smtp.gmail.com`) |
+| `SMTP_PORT` | SMTP port (`465` SSL) |
+| `SMTP_SECURE` | `true` for port 465 |
+| `SMTP_USER` | SMTP login (`contact@brandstoryglobal.com`) |
+| `SMTP_PASS` | Google SMTP / app password (empty until set) |
+| `MAIL_FROM` | From address for enquiry mail |
+| `MAIL_TO` | Enquiry recipients (`leads@brandstory.in`, `bala@brandstory.in`) |
+| `MAIL_CC` | Enquiry CC (`sales@brandstory.in`) |
+| `GOOGLE_SHEETS_SPREADSHEET_ID` | Lead capture spreadsheet id |
+| `GOOGLE_SHEETS_RANGE` | Sheet range used to find/append the lead table (`A1`) |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Service account email shared on the sheet as Editor |
+| `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` | Service account private key (`\\n` escaped) |
 | `MONDAY_PRIVACY_BOARD_ID` | Restricted privacy-request board |
 | `MONDAY_PRIVACY_COL_EMAIL` | monday column id for email |
 | `MONDAY_PRIVACY_COL_TYPE` | monday column id for request type |

@@ -74,7 +74,11 @@ export const CommonContactForm = () => {
                 body: JSON.stringify(payload),
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            const crmSuccess = Boolean(result.crmSuccess);
+            const mailSuccess = Boolean(result.mailSuccess);
+
+            if (crmSuccess && mailSuccess) {
                 showToast('Form submitted successfully!', 'success');
                 setFormData({
                     name: '',
@@ -97,9 +101,14 @@ export const CommonContactForm = () => {
                 setTimeout(() => {
                     window.location.href = '/thank-you';
                 }, 1500);
+            } else if (mailSuccess) {
+                console.error('CRM submission failed after email capture.');
+                showToast(
+                    'Your enquiry was emailed to our team, but CRM sync failed. Please try again.',
+                    'error'
+                );
             } else {
-                const errorData = await response.json();
-                console.error('Submission failed:', errorData);
+                console.error('Submission failed:', result);
                 showToast('Failed to submit form. Please try again later.', 'error');
             }
         } catch (error) {
