@@ -47,38 +47,116 @@
 }
 
 .textInput {
+  box-sizing: border-box;
   width: 100%;
-  opacity: 1;
-  gap: 10px;
   border-radius: 18px;
-  padding-top: 16px;
-  padding-right: 60px;
-  padding-bottom: 16px;
-  padding-left: 20px;
+  padding: 16px 20px;
   background-color: #281411;
   color: #fff;
   border: none;
   outline: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
-select.textInput {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+.textInput::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.customSelect {
+  position: relative;
+  width: 100%;
+}
+
+.customSelectNative {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.selectTrigger {
+  display: block;
+  width: 100%;
+  text-align: left;
   cursor: pointer;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 20px center;
+  background-position: right 16px center;
   background-size: 16px;
 }
 
-select.textInput option {
-  background-color: #281411;
+.selectPlaceholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.selectMenu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(40, 20, 17, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.selectOption {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
   color: #fff;
+  text-align: left;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.selectOption:hover,
+.selectOption:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.selectOptionActive {
+  background: rgba(241, 93, 34, 0.28);
+}
+
+.selectOptionActive:hover,
+.selectOptionActive:focus-visible {
+  background: rgba(241, 93, 34, 0.36);
 }
 
 .inputGroup {
+  position: relative;
   margin-bottom: 5px;
+  z-index: 1;
+}
+
+.inputGroup:focus-within {
+  z-index: 5;
 }
 
 

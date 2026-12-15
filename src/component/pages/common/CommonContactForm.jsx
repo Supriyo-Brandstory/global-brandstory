@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from '@/style/common/commonContactForm.module.css';
 import { LEGAL_CONFIG } from '@/config/legal';
@@ -9,6 +9,107 @@ import {
     readUtmParams,
     stripSensitiveQuery,
 } from '@/lib/forms/enquiryMeta';
+
+const BUDGET_OPTIONS = [
+    'USD 1000 - 2500',
+    'USD 2500 - 5000',
+    'USD 5000 - 7500',
+    'USD 7500 - 10000',
+    'Above USD 10000',
+];
+
+const SERVICE_OPTIONS = [
+    'SEO',
+    'Social Media',
+    'Performance Marketing',
+    'Website Development',
+    'Branding',
+    'PR Service',
+    'Digital Marketing',
+    'Content Marketing',
+    'Design Service',
+    'Others',
+];
+
+function ThemedSelect({ name, value, options, placeholder, required, onChange }) {
+    const [open, setOpen] = useState(false);
+    const rootRef = useRef(null);
+    const listId = useId();
+
+    useEffect(() => {
+        if (!open) return undefined;
+
+        const onPointerDown = (event) => {
+            if (!rootRef.current?.contains(event.target)) {
+                setOpen(false);
+            }
+        };
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setOpen(false);
+        };
+
+        document.addEventListener('mousedown', onPointerDown);
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', onPointerDown);
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [open]);
+
+    const selectValue = (nextValue) => {
+        onChange(name, nextValue);
+        setOpen(false);
+    };
+
+    return (
+        <div className={styles.customSelect} ref={rootRef}>
+            <input
+                type="text"
+                name={name}
+                value={value}
+                required={required}
+                tabIndex={-1}
+                aria-hidden="true"
+                className={styles.customSelectNative}
+                onChange={() => {}}
+            />
+            <button
+                type="button"
+                className={`${styles.textInput} ${styles.selectTrigger}${!value ? ` ${styles.selectPlaceholder}` : ''}`}
+                aria-haspopup="listbox"
+                aria-expanded={open}
+                aria-controls={listId}
+                onClick={() => setOpen((prev) => !prev)}
+            >
+                <span>{value || placeholder}</span>
+            </button>
+            {open ? (
+                <div
+                    id={listId}
+                    className={styles.selectMenu}
+                    role="listbox"
+                    aria-label={placeholder}
+                >
+                    {options.map((option) => {
+                        const selected = option === value;
+                        return (
+                            <button
+                                key={option}
+                                type="button"
+                                role="option"
+                                aria-selected={selected}
+                                className={`${styles.selectOption}${selected ? ` ${styles.selectOptionActive}` : ''}`}
+                                onClick={() => selectValue(option)}
+                            >
+                                {option}
+                            </button>
+                        );
+                    })}
+                </div>
+            ) : null}
+        </div>
+    );
+}
 
 export const CommonContactForm = () => {
     const [formData, setFormData] = useState({
@@ -27,6 +128,13 @@ export const CommonContactForm = () => {
         setFormData(prev => ({
             ...prev,
             [name]: type === 'checkbox' ? checked : value
+        }));
+    };
+
+    const handleSelectChange = (name, value) => {
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
         }));
     };
 
@@ -185,32 +293,24 @@ export const CommonContactForm = () => {
                             <div className={styles.inputHint}>Type your brand name  or company</div>
                         </div>
                         <div className={styles.inputGroup}>
-                            <select
+                            <ThemedSelect
                                 name="budgetRange"
                                 value={formData.budgetRange}
-                                onChange={handleChange}
-                                className={styles.textInput}
+                                options={BUDGET_OPTIONS}
+                                placeholder="BrandStory Global Budget Range"
                                 required
-                            >
-                                <option value="" disabled>BrandStory Global Budget Range</option>
-                                <option value="USD 1000 - 2500">USD 1000 - 2500</option>
-                                <option value="USD 2500 - 5000">USD 2500 - 5000</option>
-                                <option value="USD 5000 - 7500">USD 5000 - 7500</option>
-                                <option value="USD 7500 - 10000">USD 7500 - 10000</option>
-                                <option value="Above USD 10000">Above USD 10000</option>
-                            </select>
+                                onChange={handleSelectChange}
+                            />
                             <div className={styles.inputHint}>Select your budget range</div>
                         </div>
                         <div className={styles.inputGroup}>
-                            <input
+                            <ThemedSelect
                                 name="services"
                                 value={formData.services}
-                                onChange={handleChange}
-                                type="text"
-                                placeholder='Select services'
-                                className={styles.textInput}
+                                options={SERVICE_OPTIONS}
+                                placeholder="Select services"
                                 required
-                                data-clarity-mask="true"
+                                onChange={handleSelectChange}
                             />
                             <div className={styles.inputHint}>Select the services you are looking for</div>
                         </div>
@@ -265,9 +365,9 @@ export const CommonContactForm = () => {
                                 style={{ width: '20px', height: 'auto' }}
                             />
                             <p style={{ margin: 0, fontSize: '18px' }}>
-                                Not ready for a form? Email us at{' '}
+                                Not ready for a form?<br/> Email us at{' '}
                                 <span style={{ color: '#F15D22', fontWeight: 'bold' }}>
-                                    <a href="mailto:contact@brandstoryglobal.com">contact@brandstoryglobal.com</a>
+                                    <a className='pr-3' href="mailto:contact@brandstoryglobal.com">contact@brandstoryglobal.com</a>
                                 </span>
                             </p>
                         </div>
